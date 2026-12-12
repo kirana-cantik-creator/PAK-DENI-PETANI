@@ -3,9 +3,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KS_PASS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,6 +22,8 @@ jobs:
           java-version: 17
       - name: Install
         run: npm install
+      - name: Baca nomor versi
+        run: echo "VER=$(grep -o 'const VERSI="[0-9]*"' index.html | grep -o '[0-9]*')" >> $GITHUB_ENV
       - name: Siapkan folder web dan ikon
         run: |
           mkdir -p www assets
@@ -26,13 +33,32 @@ jobs:
         run: |
           npx cap add android
           npx @capacitor/assets generate --android --iconBackgroundColor "#2da03c" --iconBackgroundColorDark "#2da03c"
+          sed -i "s/versionCode 1/versionCode $((10#$VER))/; s/versionName \"1.0\"/versionName \"$VER\"/" android/app/build.gradle
+          for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM USE_EXACT_ALARM; do
+            sed -i "/<application/i <uses-permission android:name=\"android.permission.$p\" />" android/app/src/main/AndroidManifest.xml
+          done
           npx cap sync android
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -n "$KEYSTORE_B64" ]; then
+            ./gradlew assembleRelease
+            BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            $BT/zipalign -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk ../aligned.apk
+            echo "$KEYSTORE_B64" | base64 -d > ../pak.p12
+            $BT/apksigner sign --ks ../pak.p12 --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out ../pak-deni-petani.apk ../aligned.apk
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../pak-deni-petani.apk
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: PAK-DENI-PETANI-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: pak-deni-petani.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: PAK DENI PETANI versi ${{ env.VER }}
+          files: pak-deni-petani.apk
+          make_latest: true
