@@ -2,13 +2,11 @@
 
 Aplikasi teman kerja petani padi: varietas, hama dan penyakit (dengan foto sendiri), pupuk, pestisida, kalkulator, kalender tanam, pengingat beralarm, catatan biaya, dan lainnya.
 
-Versi saat ini: 03
+Versi saat ini: 04
 
 ## Cara mendapat APK
-1. Buka tab **Actions** di repositori ini.
-2. Pilih **Build APK**, lalu **Run workflow**.
-3. Setelah selesai (sekitar 5 menit), buka hasilnya dan unduh **PAK-DENI-PETANI-apk**.
-4. Ekstrak zip, lalu pasang file `app-debug.apk` di HP.
+Buka halaman **Releases** di repositori ini, lalu unduh `pak-deni-petani.apk` dan pasang di HP.
+APK dibuat otomatis setiap ada perubahan di cabang `main`.
 
 ## Isi proyek
 - `index.html` : seluruh aplikasi
