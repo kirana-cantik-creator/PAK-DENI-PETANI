@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PAK DENI PETANI</title>
+<meta name="claude:search" content="Aplikasi panduan pertanian padi berbahasa Indonesia. Berisi daftar varietas padi dengan umur dan keunggulan, hama dan penyakit, jenis pupuk, pestisida, kalkulator pupuk, kalender tanam, pengingat beralarm, catatan biaya, data lahan, dan kotak saran WhatsApp. Bernama Pak Deni Petani. Mirip aplikasi penyuluh tani; tampilan hijau sawah.">
+<meta name="theme-color" content="#2d6a3e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#f1f5ea;--card:#fff;--ink:#1d2a1b;--mut:#5b6b57;--g:#2d6a3e;--g2:#dcebd2;--straw:#e0b43c;--water:#2a6f7f;--line:#d3dcc8;--bad:#b3402a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a11;--card:#1b251a;--ink:#e8efe2;--mut:#a0b09a;--g:#7cc58a;--g2:#25361f;--line:#2e3d2b;--water:#6cc0d1;--bad:#ef8a73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a11;--card:#1b251a;--ink:#e8efe2;--mut:#a0b09a;--g:#7cc58a;--g2:#25361f;--line:#2e3d2b;--water:#6cc0d1;--bad:#ef8a73;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+header{padding:20px 16px 14px;background:var(--g);color:#fff}
+header h1{font-size:26px;font-weight:800}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{padding:14px 14px 0;max-width:720px;margin:0 auto}
+h2{font-size:21px;margin:6px 0 10px}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--mut);font-weight:400;display:block}
+summary:after{content:"+";font-size:20px;color:var(--g)}
+details[open] summary:after{content:"–"}
+details>div{margin-top:8px;font-size:15px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:2px 4px 2px 0}
+.warn{border-left:4px solid var(--straw)}
+b.k{color:var(--g)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin:4px 0 8px}
+button{background:var(--g);color:#fff;border:0;font-weight:600}
+button.s{background:var(--g2);color:var(--g)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;overflow-x:auto}
+nav a{flex:0 0 auto;min-width:66px;text-align:center;font-size:12px;color:var(--mut);text-decoration:none;padding:4px 0}
+nav a span{display:block;font-size:21px}
+nav a.on{color:var(--g);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.big{font-size:26px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600}
+.grid a span{font-size:26px;display:block}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin:4px 0 8px}
+.btn{display:block;text-align:center;background:var(--g);color:#fff;border-radius:10px;padding:10px 12px;font-weight:600;text-decoration:none;margin-top:8px}
+.ringbox{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.rb{background:var(--card);border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center}
+.card a:not(.btn){color:var(--water);word-break:break-all;font-weight:600}
+.ths{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.ph{position:relative}.ph img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;padding:0;margin:0;border-radius:50%;background:var(--bad);color:#fff;font-size:15px;line-height:1}
+label.btn{cursor:pointer}
+#toast{display:none;position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:30}
+</style>
+</head>
+<body>
+<header style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="Logo PAK DENI PETANI" width="56" height="56" style="border-radius:14px"><div><h1>PAK DENI PETANI</h1><p>Bertani, berkah, sejahtera. Versi 03</p></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const TABS=[["beranda","🌾","Beranda"],["padi","🌱","Varietas","Varietas padi"],["penyakit","🍂","Hama","Hama dan penyakit"],["gejala","🔍","Gejala","Cek gejala"],["pupuk","🧪","Pupuk"],["obat","🧴","Obat","Pestisida"],["alat","🧮","Alat","Kalkulator dan kalender"],["ingat","⏰","Ingat","Pengingat dan alarm"],["biaya","💰","Biaya","Catatan biaya"],["lahan","🗺️","Lahan","Data lahan dan catatan"],["harga","🏷️","Harga","Harga gabah dan pupuk"],["cuaca","⛅","Cuaca","Cuaca dan musim"],["foto","📷","Foto","Foto sawah"],["istilah","📖","Istilah","Glosarium istilah"],["tautan","🔗","Link","Link YouTube dan situs"],["saran","💬","Saran","Kotak saran, versi, cadangan"]];
+// Varietas: nama, umur (hari dari semai), potensi hasil, ciri, keunggulan
+const PADI=[
+["Ciherang",120,"6–8,5 t/ha","Anakan banyak, gabah ramping, nasi pulen","Tahan wereng cokelat biotipe 2 dan 3, tahan hawar daun bakteri strain III dan IV. Sangat populer, benih mudah dicari."],
+["IR64",115,"5–7 t/ha","Gabah ramping, nasi pulen, batang pendek","Adaptif luas, rasa nasi disukai pasar. Cocok sawah irigasi."],
+["Mekongga",120,"6–8,4 t/ha","Gabah sedang, nasi pulen","Tahan hawar daun bakteri strain III, agak tahan wereng cokelat. Cocok dataran rendah."],
+["Inpari 13",103,"6,6–8 t/ha","Umur genjah, nasi pulen","Panen cepat sehingga cocok bila air terbatas. Tahan wereng cokelat biotipe 1, 2, 3."],
+["Inpari 30 Ciherang Sub1",111,"7–9,6 t/ha","Mirip Ciherang, ada gen Sub1","Tahan terendam banjir hingga sekitar 2 minggu. Cocok lahan rawan banjir."],
+["Inpari 32 HDB",120,"6,3–8,4 t/ha","Gabah sedang, nasi pulen","Agak tahan hawar daun bakteri strain III dan IV, agak tahan blas, agak tahan tungro."],
+["Inpari 42 Agritan GSR",112,"7–10 t/ha","Tinggi sedang, malai panjang","Potensi hasil tinggi, agak tahan wereng cokelat, agak tahan blas daun."],
+["Situ Bagendit",115,"4–6 t/ha","Gabah sedang, nasi pulen","Toleran kekeringan, bisa di sawah atau gogo."],
+["Inpago 8",120,"4,8–8 t/ha","Padi gogo, akar dalam","Toleran lahan kering dan tanah masam, agak tahan blas."],
+["Inpara 3",127,"5–7 t/ha","Padi rawa, tahan genangan","Toleran rendaman 14 hari, cocok lahan rawa pasang surut."],
+["Padi hibrida (Hipa/Mapan)",115,"8–10 t/ha","Anakan dan malai besar","Hasil tinggi, butuh perawatan dan pupuk lebih baik. Benih dibeli baru tiap musim."]
+];
+const HAMA=[
+["Wereng cokelat","Hama","Tanaman menguning mengering melingkar (hopperburn), serangga cokelat kecil di pangkal batang.","Tanam varietas tahan, jarak tanam jajar legowo, jangan berlebihan Urea, gilir varietas, hindari penyemprotan sembarangan agar musuh alami hidup. Bila ambang terlampaui pakai insektisida bahan aktif buprofezin atau pimetrozin."],
+["Penggerek batang","Hama","Sundep (pucuk mati saat vegetatif) dan beluk (malai hampa putih saat generatif).","Tanam serempak, potong tunggul setelah panen, pasang perangkap feromon, taburkan insektisida butiran bila perlu. Hindari tanam berselang jauh."],
+["Tikus sawah","Hama","Batang terpotong miring, serangan dari tengah petak, lubang di pematang.","Gropyok bersama, pagar plastik dan bubu perangkap (TBS/LTBS), jaga kebersihan pematang, rodentisida sebagai pilihan terakhir."],
+["Walang sangit","Hama","Bau menyengat, bulir hampa atau berbintik saat masa pengisian.","Bersihkan gulma pematang, semprot pagi atau sore saat fase pemasakan bila populasi tinggi."],
+["Keong mas","Hama","Bibit muda dimakan, daun terpotong, telur merah muda di batang.","Pungut keong dan telur, pasang saringan di saluran air, keringkan petak sesaat setelah tanam, pakai molluskisida bila perlu."],
+["Blas","Penyakit (jamur)","Bercak belah ketupat abu-abu di daun, leher malai patah dan busuk.","Varietas tahan, kurangi Urea berlebih, perlakuan benih, fungisida trisiklazol atau difenokonazol saat gejala awal."],
+["Hawar daun bakteri (kresek)","Penyakit (bakteri)","Tepi daun mengering bergelombang kuning, bibit layu (kresek).","Varietas tahan HDB, jaga drainase, hindari luka pada tanaman, pupuk berimbang, bakterisida tembaga bila perlu."],
+["Tungro","Penyakit (virus)","Daun kuning-oranye, tanaman kerdil, anakan berkurang. Ditularkan wereng hijau.","Tanam serempak, varietas tahan tungro, buang tanaman sakit, kendalikan wereng hijau."],
+["Busuk pelepah","Penyakit (jamur)","Bercak oval abu kehijauan di pelepah dekat air, meluas ke atas.","Jarak tanam tidak rapat, jaga drainase, fungisida validamisin atau heksakonazol."],
+["Bercak cokelat","Penyakit (jamur)","Bercak cokelat bulat di daun dan gabah, sering di lahan kurang hara.","Pupuk K dan P cukup, benih sehat, perlakuan benih, fungisida mankozeb bila berat."],
+["Kerdil hampa","Penyakit (virus)","Tanaman sangat kerdil, daun pendek bergerigi, ditularkan wereng cokelat.","Cabut tanaman sakit, kendalikan wereng cokelat, tanam varietas tahan."]
+];
+const PUPUK=[
+["Urea","46% N","Merangsang pertumbuhan daun dan anakan.","Dosis umum 200–250 kg/ha, dibagi 3 kali. Jangan berlebihan, memicu rebah dan blas."],
+["ZA (Amonium sulfat)","21% N, 24% S","Sumber N dan belerang, cocok tanah kurang S.","Gantikan sebagian Urea, 200–300 kg/ha."],
+["SP-36","36% P₂O₅","Perkembangan akar, anakan awal, pembungaan.","Dosis umum 75–100 kg/ha, seluruhnya sebagai pupuk dasar."],
+["KCl (Muriate of Potash)","60% K₂O","Batang kuat, bulir bernas, tahan penyakit.","Dosis umum 50–100 kg/ha, separuh dasar dan separuh fase primordia."],
+["NPK Phonska","15-15-15","Pupuk majemuk, praktis, N, P, K seimbang.","Dosis umum 200–300 kg/ha, tambah Urea sesuai kebutuhan."],
+["NPK Mutiara dan sejenis","16-16-16","Majemuk, kadar lebih tinggi.","Sesuaikan dosis lebih rendah dari Phonska."],
+["Pupuk kandang dan kompos","Organik","Memperbaiki struktur tanah dan menyimpan air.","1–2 ton/ha saat olah tanah, kompos jerami sangat dianjurkan."],
+["Dolomit / kapur","Ca dan Mg","Menaikkan pH tanah masam.","0,5–2 ton/ha sesuai uji tanah."],
+["Pupuk hayati dan POC","Mikroba","Pelarut fosfat, penambat N, perangsang akar.","Sesuai anjuran label, pelengkap, bukan pengganti pupuk dasar."]
+];
+const OBAT=[
+["Insektisida","Imidakloprid · Buprofezin · Pimetrozin · Fipronil · Dinotefuran","Wereng cokelat, penggerek batang, walang sangit. Rotasi bahan aktif agar tidak resisten."],
+["Fungisida","Trisiklazol · Difenokonazol · Azoksistrobin · Heksakonazol · Validamisin · Mankozeb","Blas, busuk pelepah, bercak cokelat, noda gabah."],
+["Bakterisida","Tembaga hidroksida · Streptomisin sulfat","Hawar daun bakteri dan kresek."],
+["Molluskisida","Metaldehida · Saponin biji teh","Keong mas, di petak dan saluran masuk air."],
+["Rodentisida","Bromadiolon · Brodifakum","Tikus sawah, kemasan umpan siap pakai, tutup di lubang atau bubu."],
+["Herbisida","Bensulfuron · Penoksulam · Bispiribak · Glifosat (olah tanah)","Gulma padi sawah, perhatikan waktu aplikasi (pra atau pasca tumbuh)."],
+["Pestisida hayati","Trichoderma · Beauveria bassiana · Metarhizium · PGPR","Aman bagi musuh alami, cocok pencegahan dan pengendalian awal."]
+];
+const $=s=>document.querySelector(s);
+const det=(t,sub,body)=>`<details><summary><span>${t}<small>${sub||""}</small></span></summary><div>${body}</div></details>`;
+const V={};
+V.beranda=()=>`<h2>Selamat datang</h2><div class="card">Pilih menu untuk belajar varietas, mengenali hama dan penyakit, menghitung pupuk, atau mencatat biaya musim tanam.</div>
+<div class="grid">${TABS.slice(1).map(t=>`<a href="#${t[0]}"><span>${t[1]}</span>${t[3]||t[2]}</a>`).join("")}</div>
+<div class="card warn" style="margin-top:12px"><b>Tahapan budidaya</b><br>Olah tanah → semai (±18 hari) → tanam jajar legowo → pupuk 3 kali → pantau hama tiap minggu → panen saat 90% bulir menguning.</div>
+<div class="card warn"><b>Penting</b><br>Angka dosis dan hasil bersifat acuan umum. Sesuaikan dengan anjuran penyuluh setempat, uji tanah, dan label produk.</div>`;
+V.padi=()=>`<h2>Varietas padi</h2><input id="q" placeholder="Cari varietas…" oninput="filt(this.value)"><div id="list">${PADI.map(p=>det(p[0],`Umur ±${p[1]} hari · ${p[2]}`,`<span class="tag">Umur ${p[1]} hari</span><span class="tag">${p[2]}</span><p><b class="k">Ciri:</b> ${p[3]}</p><p><b class="k">Keunggulan:</b> ${p[4]}</p>`)).join("")}</div><p style="color:var(--mut);font-size:13px">Umur dihitung dari semai. Angka berbeda tiap lokasi dan musim.</p>`;
+window.filt=v=>{v=v.toLowerCase();$("#list").innerHTML=PADI.filter(p=>(p[0]+p[3]+p[4]).toLowerCase().includes(v)).map(p=>det(p[0],`Umur ±${p[1]} hari · ${p[2]}`,`<span class="tag">Umur ${p[1]} hari</span><span class="tag">${p[2]}</span><p><b class="k">Ciri:</b> ${p[3]}</p><p><b class="k">Keunggulan:</b> ${p[4]}</p>`)).join("")||"<p>Tidak ditemukan. Coba kata lain.</p>"};
+V.penyakit=()=>`<h2>Hama dan penyakit</h2>${HAMA.map(h=>det(h[0],h[1],`<p><b class="k">Gejala:</b> ${h[2]}</p><p><b class="k">Pengendalian:</b> ${h[3]}</p>`)).join("")}<div class="card warn">Prinsip PHT: budidaya sehat dulu, musuh alami dijaga, pestisida pilihan terakhir.</div>`;
+V.pupuk=()=>`<h2>Jenis pupuk</h2>${PUPUK.map(p=>det(p[0],p[1],`<p><b class="k">Fungsi:</b> ${p[2]}</p><p><b class="k">Dosis:</b> ${p[3]}</p>`)).join("")}`;
+V.obat=()=>`<h2>Pestisida</h2>${OBAT.map(o=>det(o[0],"",`<p><b class="k">Bahan aktif contoh:</b> ${o[1]}</p><p><b class="k">Untuk:</b> ${o[2]}</p>`)).join("")}<div class="card warn"><b>Keselamatan</b><br>Baca label, pakai masker, sarung tangan, dan baju lengan panjang. Semprot searah angin, jangan makan atau merokok saat menyemprot, cuci tangan setelahnya, dan jangan buang sisa ke sungai. Gunakan hanya produk berizin dan rotasi bahan aktif.</div>`;
+V.alat=()=>`<h2>Kalkulator pupuk</h2><div class="card"><div class="row"><div>Luas lahan<input id="ls" type="number" min="0" value="1" inputmode="decimal"></div><div>Satuan<select id="su"><option value="1">Hektare</option><option value="0.0001">Meter persegi</option><option value="0.0014">Ubin (14 m²)</option></select></div></div><button onclick="hitung()">Hitung kebutuhan</button><div id="hs"></div></div>
+<h2>Kalender tanam</h2><div class="card">Varietas<select id="kv">${PADI.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select>Tanggal semai<input id="ks" type="date"><button onclick="kal()">Buat jadwal</button><div id="hk"></div></div>
+<h2>Catatan biaya</h2><div class="card"><div class="row"><input id="cn" placeholder="Keperluan, misal benih"><input id="cj" type="number" placeholder="Biaya (Rp)" inputmode="numeric"></div><button class="s" onclick="addC('b')">Tambah biaya</button><div class="row"><input id="pj" type="number" placeholder="Hasil panen (kg)" inputmode="numeric"><input id="ph" type="number" placeholder="Harga gabah/kg (Rp)" inputmode="numeric"></div><button class="s" onclick="addC('p')">Simpan hasil</button><div id="hc"></div><button onclick="resetC()" style="background:var(--bad)">Hapus catatan</button></div>`;
+const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+window.hitung=()=>{const ha=(+$("#ls").value||0)*(+$("#su").value);const r=(k)=>(k*ha).toFixed(1);
+$("#hs").innerHTML=ha>0?`<table><tr><th>Pupuk</th><th>Total</th></tr><tr><td>Urea (250 kg/ha)</td><td>${r(250)} kg</td></tr><tr><td>SP-36 (100 kg/ha)</td><td>${r(100)} kg</td></tr><tr><td>KCl (100 kg/ha)</td><td>${r(100)} kg</td></tr></table><p style="font-size:14px"><b class="k">Jadwal:</b><br>Dasar (0–7 hari tanam): SP-36 semua, KCl ½, Urea ⅓<br>Susulan 1 (±21 hari): Urea ⅓<br>Susulan 2 (±42 hari): Urea ⅓, KCl ½</p><p style="font-size:13px;color:var(--mut)">Dosis umum, bisa berbeda menurut uji tanah dan anjuran daerah.</p>`:"<p>Isi luas lahan lebih dari 0.</p>"};
+window.kal=()=>{const d=$("#ks").value;if(!d){$("#hk").innerHTML="<p>Pilih tanggal semai dulu.</p>";return}
+const u=PADI[$("#kv").value][1],b=new Date(d+"T00:00:00");const f=n=>{const x=new Date(b);x.setDate(x.getDate()+n);return x.toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"})};
+const E=[[0,"Semai"],[18,"Tanam pindah"],[25,"Pupuk dasar dan susulan awal"],[40,"Pupuk susulan 1, siangi gulma"],[60,"Pupuk susulan 2, fase primordia"],[Math.round(u*.75),"Berbunga, waspada walang sangit dan blas leher"],[u-10,"Keringkan sawah"],[u,"Panen"]];
+$("#hk").innerHTML="<table>"+E.map(e=>`<tr><td>${f(e[0])}</td><td>${e[1]}</td></tr>`).join("")+"</table>"};
+let C={b:[],p:null};
+try{C=JSON.parse(localStorage.getItem("sp")||"")||C}catch(e){}
+const save=()=>{try{localStorage.setItem("sp",JSON.stringify(C))}catch(e){}};
+window.addC=t=>{if(t==="b"){const n=$("#cn").value.trim(),j=+$("#cj").value;if(!n||!j)return;C.b.push([n,j])}else{const j=+$("#pj").value,h=+$("#ph").value;if(!j||!h)return;C.p=[j,h]}save();showC()};
+window.resetC=()=>{C={b:[],p:null};save();showC()};
+function showC(){const el=$("#hc");if(!el)return;const tb=C.b.reduce((a,x)=>a+x[1],0),tp=C.p?C.p[0]*C.p[1]:0;
+el.innerHTML=(C.b.length||C.p)?`<table>${C.b.map(x=>`<tr><td>${x[0]}</td><td>${rp(x[1])}</td></tr>`).join("")}<tr><th>Total biaya</th><th>${rp(tb)}</th></tr>${C.p?`<tr><td>Pendapatan</td><td>${rp(tp)}</td></tr>`:""}</table>${C.p?`<p>${tp-tb>=0?"Untung":"Rugi"}: <span class="big">${rp(Math.abs(tp-tb))}</span></p>`:""}`:"<p style='color:var(--mut)'>Belum ada catatan. Tambahkan biaya pertama.</p>"}
+function go(){const h=(location.hash||"#beranda").slice(1);const v=V[h]?h:"beranda";$("#app").innerHTML=V[v]();
+$("#nav").innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===v?"on":""}"><span>${t[1]}</span>${t[2]}</a>`).join("");window.after&&window.after();scrollTo(0,0)}
+addEventListener("hashchange",go);go();
+</script>
+<script>
+const VERSI="03",WA="6285604987866";
+const LOG=[["03","Foto pada tiap hama dan penyakit (tambah sendiri), Foto sawah, Cek gejala, kalkulator benih, kalkulator semprot, hitung ubinan, jadwal irigasi dengan pengingat, laporan ke WhatsApp, glosarium istilah."],["02","Tambah varietas padi sendiri, menu Link untuk YouTube dan situs pertanian, kode cadangan data."],["01","Rilis pertama PAK DENI PETANI: varietas, hama dan penyakit, pupuk, pestisida, kalkulator pupuk, kalender tanam, pengingat beralarm, catatan biaya, data lahan, harga, cuaca dan musim, kotak saran WhatsApp."]];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let R=ld("pdr",[]),B=ld("pdb",[]),L=ld("pdl",[]),H=ld("pdh",{}),P=ld("pdp",{nada:"Lonceng"});
+const loc=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+const fmt=s=>new Date(s).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
+const N={Lonceng:[880,1175,880,1175],Sirine:[600,900,600,900],Lembut:[440,523,659,523]};
+let AC,tm;
+const unlock=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
+addEventListener("click",unlock);addEventListener("touchstart",unlock);
+function beep(){if(!AC)return;(N[P.nada]||N.Lonceng).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.2;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.3);o.stop(AC.currentTime+i*.3+.22)})}
+function ring(r){if($("#ring"))return;const d=document.createElement("div");d.id="ring";d.className="ringbox";d.innerHTML=`<div class="rb"><div class="big">⏰ Waktunya</div><h2>${esc(r.t)}</h2><p>${fmt(r.at)}</p><button onclick="stopR(${r.id},0)">Matikan</button><button class="s" onclick="stopR(${r.id},10)">Tunda 10 menit</button></div>`;document.body.appendChild(d);beep();tm=setInterval(beep,2500);try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}try{window.Notification&&Notification.permission==="granted"&&new Notification("PAK DENI PETANI",{body:r.t})}catch(e){}}
+window.stopR=(id,m)=>{clearInterval(tm);const d=$("#ring");d&&d.remove();const r=R.find(x=>x.id==id);if(r){if(m)r.at=loc(new Date(Date.now()+m*6e4));else r.done=1;sv("pdr",R)}go()};
+setInterval(()=>{if($("#ring"))return;const r=R.find(x=>!x.done&&new Date(x.at)<=new Date());r&&ring(r)},4000);
+V.ingat=()=>{const l=[...R].sort((a,b)=>a.at<b.at?-1:1);return `<h2>Pengingat</h2><div class="card">Jenis kegiatan<select id="rj">${opt(["Pemupukan ke-1","Pemupukan ke-2","Pemupukan ke-3","Semprot padi","Semprot hama","Semprot penyakit","Irigasi","Panen","Lainnya"])}</select>Catatan (opsional)<input id="rc" placeholder="misal petak sawah depan">Tanggal dan jam<input id="rw" type="datetime-local" value="${loc(new Date(Date.now()+36e5))}"><button onclick="addR()">Simpan pengingat</button></div>
+<div class="card">Nada alarm<select id="nd" onchange="P.nada=this.value;sv('pdp',P)">${Object.keys(N).map(k=>`<option ${k==P.nada?"selected":""}>${k}</option>`).join("")}</select><div class="row"><button class="s" onclick="unlock();beep()">Tes nada</button><button class="s" onclick="izin()">Izinkan notifikasi</button></div><small style="color:var(--mut)">Alarm berbunyi saat aplikasi terbuka. Alarm di latar belakang disiapkan untuk versi APK.</small></div>
+${l.length?l.map(r=>`<div class="card"><b>${esc(r.t)}</b><br>${fmt(r.at)} ${r.done?'<span class="tag">Selesai</span>':'<span class="tag">Menunggu</span>'}<div class="row">${r.done?"<span></span>":`<button class="s" onclick="doneR(${r.id})">Tandai selesai</button>`}<button class="s" onclick="delR(${r.id})">Hapus</button></div></div>`).join(""):"<p style='color:var(--mut)'>Belum ada pengingat. Buat di atas atau dari Kalender tanam.</p>"}`};
+window.addR=()=>{const w=$("#rw").value;if(!w)return;const c=$("#rc").value.trim();R.push({id:Date.now(),t:$("#rj").value+(c?" - "+c:""),at:w});sv("pdr",R);go()};
+window.doneR=id=>{const r=R.find(x=>x.id==id);r.done=1;sv("pdr",R);go()};
+window.delR=id=>{R=R.filter(x=>x.id!=id);sv("pdr",R);go()};
+window.izin=()=>{try{Notification.requestPermission()}catch(e){}};
+const k0=window.kal;
+window.kal=()=>{k0();if($("#ks").value)$("#hk").insertAdjacentHTML("beforeend",`<button onclick="pasang()">Pasang pengingat jam 06.00</button>`)};
+window.pasang=()=>{const p=PADI[$("#kv").value];[[25,"Pemupukan ke-1"],[30,"Semprot padi"],[40,"Pemupukan ke-2"],[50,"Semprot padi"],[60,"Pemupukan ke-3"],[75,"Semprot padi"],[p[1],"Panen"]].forEach((e,i)=>{const d=new Date($("#ks").value+"T06:00:00");d.setDate(d.getDate()+e[0]);R.push({id:Date.now()+i,t:e[1]+" - "+p[0],at:loc(d)})});sv("pdr",R);location.hash="ingat"};
+const a0=V.alat;V.alat=()=>a0().split("<h2>Catatan biaya</h2>")[0];
+const KAT=["Benih","Pupuk","Pestisida","Upah tenaga kerja","Sewa traktor","Air dan irigasi","Panen dan angkut","Lainnya"];
+V.biaya=()=>{const tb=B.reduce((a,x)=>a+x.j,0),pn=H.pn?H.pn.k*H.pn.h:0;const per=KAT.map(k=>[k,B.filter(x=>x.k==k).reduce((a,x)=>a+x.j,0)]).filter(x=>x[1]);return `<h2>Catatan biaya</h2><div class="card">Kategori<select id="bk">${opt(KAT)}</select><input id="bn" placeholder="Keterangan, misal Urea 2 sak"><div class="row"><input id="bj" type="number" inputmode="numeric" placeholder="Biaya (Rp)"><input id="bt" type="date" value="${loc(new Date()).slice(0,10)}"></div><button onclick="addB()">Tambah biaya</button></div>
+<div class="card"><b>Hasil panen</b><div class="row"><input id="pk" type="number" inputmode="numeric" placeholder="Hasil (kg)" value="${H.pn?H.pn.k:""}"><input id="ph" type="number" inputmode="numeric" placeholder="Harga per kg (Rp)" value="${H.pn?H.pn.h:""}"></div><button class="s" onclick="addP()">Simpan hasil</button></div>
+<div class="card"><table>${per.map(x=>`<tr><td>${x[0]}</td><td>${rp(x[1])}</td></tr>`).join("")}<tr><th>Total biaya</th><th>${rp(tb)}</th></tr>${pn?`<tr><td>Pendapatan</td><td>${rp(pn)}</td></tr>`:""}</table>${pn?`<p>${pn>=tb?"Untung":"Rugi"}: <span class="big">${rp(Math.abs(pn-tb))}</span></p>`:""}</div>
+${B.slice().reverse().map(x=>`<div class="card"><b>${x.k}</b> ${rp(x.j)}<br><small>${esc(x.n)} ${x.t}</small><button class="s" onclick="delB(${x.id})">Hapus</button></div>`).join("")}`};
+window.addB=()=>{const j=+$("#bj").value;if(!j)return;B.push({id:Date.now(),k:$("#bk").value,n:$("#bn").value.trim(),j,t:$("#bt").value});sv("pdb",B);go()};
+window.addP=()=>{const k=+$("#pk").value,h=+$("#ph").value;if(!k||!h)return;H.pn={k,h};sv("pdh",H);go()};
+window.delB=id=>{B=B.filter(x=>x.id!=id);sv("pdb",B);go()};
+V.lahan=()=>{const tot=L.reduce((a,x)=>a+x.l,0);return `<h2>Data lahan</h2><div class="card"><input id="ln" placeholder="Nama petak, misal Sawah depan"><div class="row"><input id="ll" type="number" inputmode="decimal" placeholder="Luas (m²)"><input id="lt" type="date"></div>Varietas<select id="lv">${PADI.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select><button onclick="addL()">Simpan petak</button></div>
+${L.length?`<p>${L.length} petak, total ${(tot/1e4).toFixed(2)} hektare</p>`:""}${L.map(x=>{const p=PADI[x.v]||["Varietas dihapus",0,"","",""];let pn="";if(x.t){const d=new Date(x.t+"T00:00:00");d.setDate(d.getDate()+p[1]);pn=". Perkiraan panen "+d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}return `<div class="card"><b>${esc(x.n)}</b> ${x.l} m²<br>${p[0]}${pn}<button class="s" onclick="delL(${x.id})">Hapus</button></div>`}).join("")}
+<h2>Buku catatan</h2><textarea rows="6" placeholder="Tulis kondisi tanaman, kejadian penting, hal yang perlu diingat…" oninput="sv('pdn',this.value)">${esc(ld("pdn",""))}</textarea>`};
+window.addL=()=>{const n=$("#ln").value.trim(),l=+$("#ll").value;if(!n||!l)return;L.push({id:Date.now(),n,l,v:+$("#lv").value,t:$("#lt").value});sv("pdl",L);go()};
+window.delL=id=>{L=L.filter(x=>x.id!=id);sv("pdl",L);go()};
+const HG=[["gkp","Gabah kering panen per kg"],["gkg","Gabah kering giling per kg"],["urea","Urea per kg"],["npk","NPK per kg"],["sp36","SP-36 per kg"],["kcl","KCl per kg"]];
+V.harga=()=>`<h2>Harga</h2><div class="card">Catat harga dari kios atau pengepul. Harga tidak diambil otomatis.${HG.map(h=>`${h[1]}<input id="h_${h[0]}" type="number" inputmode="numeric" value="${H[h[0]]||""}">`).join("")}<button onclick="saveH()">Simpan harga</button><small style="color:var(--mut)">${H.tgl?"Diperbarui "+H.tgl:"Belum pernah disimpan"}</small></div><div class="card warn">Harga acuan pemerintah untuk gabah dan pupuk bersubsidi bisa berubah. Tanyakan ke penyuluh atau kios resmi.</div>`;
+window.saveH=()=>{HG.forEach(h=>H[h[0]]=+$("#h_"+h[0]).value||0);H.tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});sv("pdh",H);go()};
+V.cuaca=()=>`<h2>Cuaca dan musim</h2><div class="card warn">Prakiraan cuaca otomatis dan peringatan banjir atau kekeringan belum ada di versi ini. Buka BMKG untuk prakiraan terbaru.<a class="btn" href="https://www.bmkg.go.id" target="_blank" rel="noopener">Buka BMKG</a></div>${det("Musim tanam 1 (Okt–Mar)","Musim hujan","Air melimpah, hasil umumnya baik. Waspada banjir, blas, kresek, dan keong mas. Siapkan saluran drainase.")}${det("Musim tanam 2 (Apr–Jul)","Peralihan ke kemarau","Air mulai berkurang. Pilih varietas genjah dan atur giliran air. Waspada wereng dan tikus.")}${det("Musim tanam 3 (Agu–Sep)","Kemarau","Tanam padi hanya bila air terjamin, atau ganti palawija. Waspada kekeringan dan walang sangit.")}${det("Saat hujan deras","","Buka saluran pembuangan, tunda pupuk dan semprot sampai cerah, periksa blas dan kresek setelah hujan.")}${det("Saat kemarau panjang","","Pakai pengairan berselang, mulsa jerami, pompa bila perlu, dan awasi tikus serta wereng.")}${det("Saat mendung berhari-hari","","Kelembapan tinggi memicu blas dan busuk pelepah. Kurangi Urea dan pantau lebih sering.")}<div class="card">Musim bergeser tiap tahun. Cocokkan dengan kalender tanam dinas pertanian setempat.</div>`;
+V.saran=()=>`<h2>Kotak saran</h2><div class="card">Kirim saran atau laporan masalah ke WhatsApp 0856-0498-7866.<input id="sn" placeholder="Nama (opsional)" oninput="wa()"><textarea id="sp" rows="5" placeholder="Tulis saran Anda" oninput="wa()"></textarea><a id="wa" class="btn" href="#saran" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div><div class="card"><b>PAK DENI PETANI</b><br>Versi ${VERSI}</div><h2>Riwayat versi</h2>${LOG.map(l=>det("Versi "+l[0],"",l[1])).join("")}<div class="card warn"><b>Rencana berikutnya</b><br>Prakiraan cuaca otomatis, deteksi penyakit lewat foto daun, dan alarm latar belakang di APK.</div>`;
+window.wa=()=>{const a=$("#wa");if(!a)return;a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Saran PAK DENI PETANI versi "+VERSI+($("#sn").value?" dari "+$("#sn").value:"")+":\n"+$("#sp").value)};
+const b0=V.beranda;V.beranda=()=>{const n=R.filter(x=>!x.done).sort((a,b)=>a.at<b.at?-1:1)[0];return b0()+`<div class="card"><b>Pengingat berikutnya</b><br>${n?esc(n.t)+"<br>"+fmt(n.at):"Belum ada. Buat di menu Ingat."}</div>`};
+const BASE=PADI.length;let CV=ld("pdv",[]);CV.forEach(c=>PADI.push(c));
+const cp=(p,i)=>{const q=p.map(esc);return det(q[0],`Umur ±${q[1]} hari · ${q[2]}`,`<span class="tag">Umur ${q[1]} hari</span><span class="tag">${q[2]}</span><p><b class="k">Ciri:</b> ${q[3]}</p><p><b class="k">Keunggulan:</b> ${q[4]}</p>`+(i>=BASE?`<button class="s" onclick="delV(${i-BASE})">Hapus varietas ini</button>`:""))};
+V.padi=()=>`<h2>Varietas padi</h2><input id="q" placeholder="Cari varietas…" oninput="filt(this.value)"><details><summary><span>+ Tambah varietas sendiri<small>Jika jenis padimu belum ada di daftar</small></span></summary><div><input id="vn" placeholder="Nama varietas"><div class="row"><input id="vu" type="number" inputmode="numeric" placeholder="Umur (hari)"><input id="vh" placeholder="Hasil, misal 6 t/ha"></div><input id="vc" placeholder="Ciri-ciri"><textarea id="vk" rows="3" placeholder="Keunggulan atau catatan"></textarea><button onclick="addV()">Simpan varietas</button></div></details><div id="list">${PADI.map(cp).join("")}</div><p style="color:var(--mut);font-size:13px">Umur dihitung dari semai. Varietas buatanmu tersimpan di HP dan masuk ke Kalender tanam serta Data lahan.</p>`;
+window.filt=v=>{v=v.toLowerCase();$("#list").innerHTML=PADI.map((p,i)=>[p,i]).filter(x=>(x[0][0]+x[0][3]+x[0][4]).toLowerCase().includes(v)).map(x=>cp(x[0],x[1])).join("")||"<p>Tidak ditemukan. Tambahkan sebagai varietas sendiri.</p>"};
+window.addV=()=>{const n=$("#vn").value.trim();if(!n)return;const c=[n,+$("#vu").value||120,$("#vh").value.trim()||"-",$("#vc").value.trim()||"-",$("#vk").value.trim()||"-"];CV.push(c);PADI.push(c);sv("pdv",CV);go()};
+window.delV=i=>{CV.splice(i,1);PADI.splice(BASE+i,1);sv("pdv",CV);go()};
+let T=ld("pdt",[]);
+const TB=[["Pencarian YouTube: budidaya padi","https://www.youtube.com/results?search_query=budidaya+padi","YouTube"],["Kementerian Pertanian","https://www.pertanian.go.id","Situs resmi"],["BMKG","https://www.bmkg.go.id","Cuaca"]];
+const lk=(t,id)=>`<div class="card"><span class="tag">${esc(t[2])}</span><br><a href="${esc(t[1])}" target="_blank" rel="noopener">${esc(t[0])}</a>${id?`<button class="s" onclick="delT(${id})">Hapus</button>`:""}</div>`;
+V.tautan=()=>`<h2>Link favorit</h2><div class="card">Simpan link YouTube, situs, atau berita pertanian.<input id="tj" placeholder="Judul, misal Cara semai padi"><input id="tu" placeholder="Alamat link, misal youtube.com/…" inputmode="url">Jenis<select id="tk">${opt(["YouTube","Situs pertanian","Berita","Grup atau komunitas","Lainnya"])}</select><button onclick="addT()">Simpan link</button><small id="tm" style="color:var(--bad)"></small></div>${T.slice().reverse().map(t=>lk([t.j||t.u,t.u,t.k],t.id)).join("")}<h2>Rekomendasi</h2>${TB.map(t=>lk(t)).join("")}`;
+window.addT=()=>{let u=$("#tu").value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);if(!/^https?:$/.test(x.protocol))throw 0}catch(e){$("#tm").textContent="Alamat link tidak valid.";return}T.push({id:Date.now(),j:$("#tj").value.trim(),u,k:$("#tk").value});sv("pdt",T);go()};
+window.delT=id=>{T=T.filter(x=>x.id!=id);sv("pdt",T);go()};
+const KEYS=["pdr","pdb","pdl","pdh","pdp","pdn","pdv","pdt"];
+const s0=V.saran;V.saran=()=>s0()+`<h2>Data dan cadangan</h2><div class="card">Catatan, pengingat, dan data lain tersimpan di HP ini dan tetap ada setelah keluar aplikasi. Data hilang bila penyimpanan browser dihapus atau aplikasi dihapus, dan tidak ikut pindah ke HP lain. Buat kode cadangan lalu simpan di tempat aman, misalnya kirim ke chat sendiri. Foto tidak ikut dalam kode cadangan.<textarea id="cb" rows="4" placeholder="Kode cadangan muncul di sini"></textarea><div class="row"><button class="s" onclick="bak()">Buat kode cadangan</button><button class="s" onclick="pul()">Pulihkan dari kode</button></div><small id="cm" style="color:var(--mut)"></small></div>`;
+window.bak=()=>{const o={};KEYS.forEach(k=>o[k]=ld(k,null));$("#cb").value=JSON.stringify(o);$("#cb").select();$("#cm").textContent="Salin kode di atas dan simpan."};
+window.pul=()=>{try{const o=JSON.parse($("#cb").value);KEYS.forEach(k=>{if(o[k]!=null)sv(k,o[k])});$("#cm").textContent="Berhasil. Memuat ulang…";setTimeout(()=>location.reload(),600)}catch(e){$("#cm").textContent="Kode tidak valid."}};
+window.after=()=>{wa();const t=document.querySelector("nav a.on");t&&t.scrollIntoView({inline:"center",block:"nearest"})};
+const svq=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let F=ld("pdf",{}),G=ld("pdg",[]);
+function toast(t){let d=$("#toast");if(!d){d=document.createElement("div");d.id="toast";document.body.appendChild(d)}d.textContent=t;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(()=>d.style.display="none",3500)}
+function foto(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.6))};im.onerror=()=>toast("File bukan gambar yang bisa dibaca.");im.src=r.result};r.readAsDataURL(f)}
+window.big=s=>{const d=document.createElement("div");d.id="pic";d.className="ringbox";d.innerHTML=`<div class="rb" style="max-width:520px"><img src="${s}" alt="Foto" style="width:100%;border-radius:8px"><button onclick="this.closest('#pic').remove()" style="margin-top:10px">Tutup</button></div>`;document.body.appendChild(d)};
+const th=k=>(F[k]||[]).map((s,i)=>`<span class="ph"><img src="${s}" alt="Foto ${k}" onclick="big(this.src)"><button aria-label="Hapus foto" onclick="delF('${k}',${i})">×</button></span>`).join("")||"<small style='color:var(--mut)'>Belum ada foto. Tambahkan foto dari sawahmu.</small>";
+const hc=(h,i)=>det(h[0],h[1],`<p><b class="k">Gejala:</b> ${h[2]}</p><p><b class="k">Pengendalian:</b> ${h[3]}</p><b class="k">Foto</b><div id="t_h${i}" class="ths">${th("h"+i)}</div><label class="btn">+ Tambah foto<input type="file" accept="image/*" style="display:none" onchange="addF('h${i}',this)"></label>`);
+V.penyakit=()=>`<h2>Hama dan penyakit</h2>${HAMA.map(hc).join("")}<div class="card warn">Prinsip PHT: budidaya sehat dulu, musuh alami dijaga, pestisida pilihan terakhir. Foto yang kamu tambahkan tersimpan di HP ini.</div>`;
+window.addF=(k,el)=>{const f=el.files[0];el.value="";if(!f)return;foto(f,d=>{(F[k]=F[k]||[]).push(d);if(!svq("pdf",F)){F[k].pop();toast("Penyimpanan penuh. Hapus beberapa foto lama.");return}$("#t_"+k).innerHTML=th(k)})};
+window.delF=(k,i)=>{F[k].splice(i,1);sv("pdf",F);$("#t_"+k).innerHTML=th(k)};
+V.foto=()=>`<h2>Foto sawah</h2><div class="card">Dokumentasi tanaman dari waktu ke waktu. Foto diperkecil otomatis dan tersimpan di HP.Jenis<select id="fk">${opt(["Tanaman sehat","Gejala penyakit","Hama","Gulma","Panen","Lainnya"])}</select><input id="fn" placeholder="Catatan, misal petak depan umur 30 hari"><label class="btn">📷 Ambil atau pilih foto<input type="file" accept="image/*" style="display:none" onchange="addG(this)"></label></div>${G.slice().reverse().map(g=>`<div class="card"><img src="${g.img}" alt="${esc(g.k)}" style="width:100%;border-radius:8px" onclick="big(this.src)"><br><span class="tag">${esc(g.k)}</span> <small>${esc(g.t)}</small><br>${esc(g.n)}<button class="s" onclick="delG(${g.id})">Hapus</button></div>`).join("")||"<p style='color:var(--mut)'>Belum ada foto. Ambil foto pertama.</p>"}`;
+window.addG=el=>{const f=el.files[0],k=$("#fk").value,n=$("#fn").value.trim();el.value="";if(!f)return;foto(f,d=>{G.push({id:Date.now(),img:d,k,n,t:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})});if(!svq("pdg",G)){G.pop();toast("Penyimpanan penuh. Hapus beberapa foto lama.");return}go()})};
+window.delG=id=>{G=G.filter(x=>x.id!=id);sv("pdg",G);go()};
+const GJ=[["Daun menguning atau oranye, tanaman kerdil",[7,10]],["Tanaman mengering melingkar seperti terbakar",[0]],["Serangga cokelat kecil di pangkal batang",[0]],["Pucuk mati saat masa vegetatif (sundep)",[1]],["Malai hampa putih berdiri tegak (beluk)",[1]],["Batang terpotong miring atau ada lubang di pematang",[2]],["Bau menyengat, bulir hampa atau berbintik",[3]],["Bibit atau daun muda habis dimakan, telur merah muda di batang",[4]],["Bercak belah ketupat abu-abu di daun",[5]],["Leher malai patah atau busuk",[5]],["Tepi daun mengering bergelombang dan menguning",[6]],["Bibit layu seperti tersiram air panas (kresek)",[6]],["Bercak oval abu kehijauan di pelepah dekat air",[8]],["Bercak cokelat bulat di daun atau gabah",[9]],["Tanaman sangat kerdil, daun pendek bergerigi",[10,7]]];
+V.gejala=()=>`<h2>Cek gejala</h2><div class="card">Centang gejala yang terlihat di sawah.${GJ.map((g,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" class="gc" value="${i}" onchange="cg()" style="width:22px;height:22px;margin:2px 0;padding:0"><span>${g[0]}</span></label>`).join("")}</div><div id="gh"></div>`;
+window.cg=()=>{const s={};document.querySelectorAll(".gc:checked").forEach(c=>GJ[c.value][1].forEach(i=>s[i]=(s[i]||0)+1));const r=Object.keys(s).sort((a,b)=>s[b]-s[a]);$("#gh").innerHTML=r.length?"<h2>Kemungkinan</h2>"+r.slice(0,3).map(i=>hc(HAMA[i],+i)).join("")+"<div class='card warn'>Ini perkiraan awal, bukan diagnosis pasti. Bila ragu, tanyakan ke penyuluh pertanian.</div>":""};
+const a1=V.alat;V.alat=()=>a1()+`<h2>Kalkulator benih</h2><div class="card"><div class="row"><div>Luas lahan<input id="bl" type="number" value="1" inputmode="decimal"></div><div>Satuan<select id="bs"><option value="1">Hektare</option><option value="0.0001">Meter persegi</option><option value="0.0014">Ubin (14 m²)</option></select></div></div>Cara tanam<select id="bm"><option value="25">Tanam pindah biasa (25 kg/ha)</option><option value="30">Tanam pindah legowo 2:1 (30 kg/ha)</option><option value="40">Tebar benih langsung (40 kg/ha)</option></select><button onclick="hb()">Hitung benih</button><div id="hbs"></div></div>
+<h2>Kalkulator semprot</h2><div class="card"><div class="row"><div>Luas (m²)<input id="sl" type="number" value="10000" inputmode="decimal"></div><div>Larutan (liter/ha)<input id="sa" type="number" value="400" inputmode="decimal"></div><div>Isi tangki (liter)<input id="st" type="number" value="16" inputmode="decimal"></div><div>Dosis per tangki (ml atau gram)<input id="sd" type="number" inputmode="decimal" placeholder="lihat label"></div></div><button onclick="hsp()">Hitung semprot</button><div id="hss"></div></div>
+<h2>Hitung ubinan</h2><div class="card">Panen satu petak sampel, timbang gabahnya, lalu perkirakan hasil seluruh lahan.<div class="row"><div>Berat gabah sampel (kg)<input id="ub" type="number" inputmode="decimal"></div><div>Luas sampel (m²)<input id="uu" type="number" value="6.25" inputmode="decimal"></div></div>Luas lahan (m²)<input id="ul" type="number" value="10000" inputmode="decimal"><button onclick="hu()">Hitung perkiraan hasil</button><div id="hus"></div></div>
+<h2>Jadwal irigasi</h2><div class="card"><table><tr><td>Setelah tanam</td><td>Air macak-macak (tipis)</td></tr><tr><td>Fase anakan</td><td>Berselang: genangi, biarkan kering, ulangi</td></tr><tr><td>Sekitar 30–35 HST</td><td>Keringkan 2–3 hari</td></tr><tr><td>Bunting dan berbunga</td><td>Genangi 3–5 cm</td></tr><tr><td>10 hari sebelum panen</td><td>Keringkan sawah</td></tr></table><p style="font-size:14px">Pasang pengingatnya dari tanggal semai dan varietas yang dipilih di Kalender tanam di atas.</p><button onclick="pasangIr()">Pasang pengingat irigasi</button></div>`;
+window.hb=()=>{const ha=+$("#bl").value*+$("#bs").value,m=+$("#bm").value;$("#hbs").innerHTML=ha>0?`<table><tr><td>Kebutuhan benih</td><td>${(ha*m).toFixed(1)} kg</td></tr><tr><td>Luas persemaian</td><td>${m==40?"Tidak perlu":Math.round(ha*400)+" m² (±4%)"}</td></tr></table>`:"<p>Isi luas lahan.</p>"};
+window.hsp=()=>{const L2=+$("#sl").value/1e4*+$("#sa").value,tk=L2/+$("#st").value,d=+$("#sd").value;$("#hss").innerHTML=L2>0?`<table><tr><td>Total larutan</td><td>${L2.toFixed(0)} liter</td></tr><tr><td>Jumlah tangki</td><td>${tk.toFixed(1)}</td></tr>${d?`<tr><td>Total pestisida</td><td>${(tk*d).toFixed(0)} ml atau gram</td></tr>`:""}</table><small style="color:var(--mut)">Dosis ikut label produk. Jangan melebihi anjuran.</small>`:"<p>Isi luas dan volume.</p>"};
+window.hu=()=>{const b=+$("#ub").value,u=+$("#uu").value,l=+$("#ul").value;$("#hus").innerHTML=b>0&&u>0?`<table><tr><td>Hasil per hektare</td><td>${(b/u*10).toFixed(2)} ton</td></tr><tr><td>Hasil seluruh lahan</td><td>${Math.round(b/u*l)} kg</td></tr><tr><td>Perkiraan gabah kering giling</td><td>±${Math.round(b/u*l*.86)} kg</td></tr></table><small style="color:var(--mut)">Angka dari gabah basah saat panen. Konversi 86% hanya perkiraan umum.</small>`:"<p>Isi berat dan luas sampel.</p>"};
+window.pasangIr=()=>{if(!$("#ks").value){toast("Isi tanggal semai di Kalender tanam dulu.");return}const p=PADI[$("#kv").value];[[18,"Irigasi: air macak-macak setelah tanam"],[28,"Irigasi: mulai berselang, genangi lalu keringkan"],[50,"Irigasi: keringkan sawah 3 hari"],[65,"Irigasi: genangi 3–5 cm masa bunting dan berbunga"],[p[1]-10,"Irigasi: keringkan sawah menjelang panen"]].forEach((e,i)=>{const d=new Date($("#ks").value+"T06:00:00");d.setDate(d.getDate()+e[0]);R.push({id:Date.now()+i,t:e[1]+" - "+p[0],at:loc(d)})});sv("pdr",R);location.hash="ingat"};
+const bi0=V.biaya;V.biaya=()=>bi0()+`<a id="lw" class="btn" target="_blank" rel="noopener" href="#biaya">Kirim laporan lewat WhatsApp</a>`;
+window.lp=()=>{const a=$("#lw");if(!a)return;const tb=B.reduce((x,y)=>x+y.j,0),pn=H.pn?H.pn.k*H.pn.h:0;let t="Laporan usaha tani padi (PAK DENI PETANI)\n";KAT.forEach(k=>{const s=B.filter(x=>x.k==k).reduce((x,y)=>x+y.j,0);if(s)t+=k+": "+rp(s)+"\n"});t+="Total biaya: "+rp(tb)+"\n";if(pn)t+="Hasil: "+H.pn.k+" kg x "+rp(H.pn.h)+" = "+rp(pn)+"\n"+(pn>=tb?"Untung: ":"Rugi: ")+rp(Math.abs(pn-tb));a.href="https://wa.me/?text="+encodeURIComponent(t)};
+const IS=[["HST dan HSS","Hari setelah tanam dan hari setelah semai."],["Anakan","Batang baru yang tumbuh dari pangkal tanaman. Semakin banyak anakan produktif, semakin banyak malai."],["Primordia","Fase awal pembentukan bakal malai di dalam batang, sekitar 35–45 HST. Waktu pemupukan susulan terakhir."],["Bunting","Malai sedang terbentuk dan batang tampak membesar."],["Gabah hampa","Bulir tanpa isi karena gagal terisi atau diserang hama."],["GKP","Gabah kering panen, gabah baru dipanen dengan kadar air tinggi."],["GKG","Gabah kering giling, sudah dijemur dan siap digiling."],["Jajar legowo","Pola tanam berbaris dengan lorong kosong, misalnya 2:1, agar cahaya dan udara masuk dan hama mudah dipantau."],["Tapin dan tabela","Tanam pindah (bibit dari persemaian) dan tebar benih langsung."],["Pupuk dasar dan susulan","Dasar diberikan sebelum atau saat tanam, susulan diberikan setelah tanaman tumbuh."],["Macak-macak","Tanah jenuh air tanpa genangan tinggi."],["Ambang kendali","Batas populasi hama yang membuat pengendalian mulai perlu dilakukan."],["PHT","Pengendalian hama terpadu: gabungan cara budidaya, hayati, dan kimia secara bijak."],["Resistensi","Hama atau penyakit tidak lagi mati oleh pestisida yang sama, biasanya karena dipakai terus-menerus."],["Ubinan","Petak sampel kecil (misalnya 2,5 × 2,5 m) untuk memperkirakan hasil panen."],["Ratun","Tunas yang tumbuh dari tunggul padi setelah panen."]];
+V.istilah=()=>`<h2>Istilah pertanian</h2>${IS.map(i=>det(i[0],"",i[1])).join("")}`;
+const af0=window.after;window.after=()=>{af0();lp()};
+go();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
